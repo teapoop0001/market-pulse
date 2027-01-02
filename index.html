@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-BUfdlgU7eRB/hYA2p48yi+0/8Kt77y6KIe/DxgTwRsk=' 'sha256-N40UWC62QbIkyhYOJ+wQfkT0YZW4JBn0eVaq85KNOho=' 'sha256-2iNHtEzrWtKTJ6is+74HeOZ9XPRk6AE0DKvjrQCfFTg='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https:; frame-src 'self' https://s.tradingview.com https://www.youtube-nocookie.com https://www.youtube.com; worker-src 'self'; manifest-src 'self'; media-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<style>html, body { background: #000; margin: 0; }</style>
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Bag Benders HQ™</title>
+<meta name="description" content="Live market, cybersecurity, quantum and deals news from Bag Benders HQ.">
+<meta name="theme-color" content="#000000">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<!-- ios-launch -->
+<link rel="apple-touch-startup-image" href="splash/launch-1320x2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/launch-1290x2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/launch-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/launch-1260x2736.png" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/launch-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/launch-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/launch-1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/launch-1206x2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/launch-1179x2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/launch-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/launch-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/launch-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/launch-1080x2340.png" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="splash/launch-640x1136.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<!-- /ios-launch -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bag Benders HQ™">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&family=Sora:wght@600;700&family=Fredoka:wght@600&display=swap">
+<link rel="stylesheet" href="app.css">
+<style>
+/* opening screen: the heartbeat line draws itself, then "Market Pulse" spells out letter by letter in a wave; it dissolves once the news is ready */
+#splash { position: fixed; inset: 0; z-index: 50; background: #000; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 18px; transition: opacity .55s ease, visibility .55s; }
+#splash.done { opacity: 0; visibility: hidden; }
+#splash svg { width: min(86vw, 520px); height: auto; overflow: visible; }
+#splash .sp-trace { fill: none; stroke: #1e232a; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#splash .sp-draw { fill: none; stroke: url(#spg); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1000; stroke-dashoffset: 1000; filter: drop-shadow(0 0 9px rgba(62, 214, 242, .95));
+  animation: sp-draw 1.5s cubic-bezier(.45, .05, .25, 1) .15s forwards; }
+#splash .sp-blip { fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0;
+  stroke-dasharray: 60 940; filter: drop-shadow(0 0 8px rgba(62, 214, 242, 1)); animation: sp-blip 1.9s linear 1.65s infinite; }
+#splash .sp-word { font: 700 30px/1 "Sora", "Segoe UI", system-ui, sans-serif; letter-spacing: .06em; color: #eef2f5;
+  animation: sp-ls 1.6s ease-out 1s forwards; white-space: nowrap; }
+#splash .sp-word i { display: inline-block; font-style: normal; opacity: 0; transform: translateY(18px) scale(.9); filter: blur(5px);
+  animation: sp-letter .7s cubic-bezier(.2, .9, .3, 1.25) forwards; animation-delay: calc(1s + var(--i) * .09s); }
+#splash .sp-word i.sp { width: .32em; }
+#splash .sp-word .tm { display: inline-block; font-size: .34em; vertical-align: super; margin-left: .08em; color: #8f7bff; opacity: 0; font-weight: 700; }
+#splash .sp-word.ready .tm { animation: sp-tm .5s ease-out forwards; animation-delay: calc(1s + var(--i, 14) * .09s + .5s); }
+@keyframes sp-tm { from { opacity: 0; transform: translateY(-4px); } to { opacity: .9; transform: none; } }
+#splash .sp-word i.g { color: var(--c); animation: sp-letter .7s cubic-bezier(.2, .9, .3, 1.25) forwards, sp-shine 2.6s ease-in-out infinite;
+  animation-delay: calc(1s + var(--i) * .09s), calc(2.3s + var(--i) * .1s); }
+/* extras: candles rising behind the line, a breathing glow, a shimmer on "Pulse", a tagline and a loading sweep */
+#splash .sp-candles { position: absolute; inset: auto 0 0; height: 62vh; width: 100%; opacity: .22; pointer-events: none;
+  -webkit-mask-image: linear-gradient(0deg, transparent, #000 35%, #000 70%, transparent);
+  mask-image: linear-gradient(0deg, transparent, #000 35%, #000 70%, transparent); }
+#splash .sp-candles g { transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(0); animation: sp-grow .5s cubic-bezier(.2, .8, .2, 1) forwards; }
+#splash .sp-glow { position: absolute; left: 50%; top: 50%; width: min(120vw, 760px); aspect-ratio: 2 / 1; transform: translate(-50%, -58%);
+  background: radial-gradient(closest-side, rgba(62, 214, 242, .22), rgba(143, 123, 255, .10) 55%, transparent 75%);
+  opacity: 0; animation: sp-glow-in .9s ease-out .9s forwards, sp-breathe 1.9s ease-in-out 1.8s infinite; pointer-events: none; }
+#splash svg, #splash .sp-word, #splash .sp-tag, #splash .sp-bar { position: relative; }
+#splash .sp-tag { font: 600 11px/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .32em; text-transform: uppercase; color: #8b95a0;
+  opacity: 0; animation: sp-word .8s ease-out 2.15s forwards; margin-top: -6px; }
+#splash .sp-tag b { color: #3ed6f2; font-weight: 600; }
+#splash .sp-bar { width: 132px; height: 2px; border-radius: 2px; background: #14171c; overflow: hidden; opacity: 0; animation: sp-word .6s ease-out 2.3s forwards; }
+#splash .sp-bar i { display: block; width: 40%; height: 100%; border-radius: 2px; background: linear-gradient(90deg, transparent, #3ed6f2, #8f7bff, transparent);
+  animation: sp-sweep 1.15s ease-in-out infinite; }
+#splash.fw .sp-word i, #splash.fw .sp-tag, #splash.fw .sp-bar { animation-play-state: paused; }
+#splash .sp-word { visibility: hidden; } #splash .sp-word.ready { visibility: visible; }
+@keyframes sp-grow { to { transform: scaleY(1); } }
+@keyframes sp-glow-in { to { opacity: 1; } }
+@keyframes sp-breathe { 0%, 100% { opacity: .75; } 45% { opacity: 1; } }
+@keyframes sp-shine { 0%, 70%, 100% { text-shadow: none; } 35% { color: #fff; text-shadow: 0 0 14px rgba(62, 214, 242, .95), 0 0 2px #fff; } }
+@keyframes sp-letter { 60% { opacity: 1; filter: blur(0); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes sp-ls { to { letter-spacing: -.01em; } }
+@keyframes sp-sweep { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
+@keyframes sp-draw { to { stroke-dashoffset: 0; } }
+@keyframes sp-blip { 0% { stroke-dashoffset: 1000; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes sp-word { to { opacity: 1; transform: none; letter-spacing: -.01em; } }
+@media (prefers-reduced-motion: reduce) { #splash .sp-draw { animation-duration: .01s; } #splash .sp-blip { display: none; }
+  #splash .sp-word, #splash .sp-tag, #splash .sp-bar { animation-delay: 0s; } #splash .sp-word i { animation: none; opacity: 1; transform: none; filter: none; } #splash .sp-candles g { animation: none; transform: none; }
+  #splash .sp-glow, #splash .sp-bar i { animation: none; opacity: 1; } }
+</style>
+</head>
+<body>
+<div id="splash" class="fw" aria-hidden="true">
+  <svg class="sp-candles" id="spc" viewBox="0 0 600 300" preserveAspectRatio="xMidYMax slice"></svg>
+  <div class="sp-glow"></div>
+  <svg viewBox="0 0 600 120"><defs><linearGradient id="spg" x1="0" x2="1"><stop offset="0" stop-color="#3ed6f2"/><stop offset="1" stop-color="#8f7bff"/></linearGradient></defs>
+    <path class="sp-trace" d="M0 60 H122 l14 -10 l14 10 h11 l8 12 l17 -50 l17 62 l11 -24 h14 l17 -14 l17 14 h14 l8 10 l20 -58 l20 70 l11 -22 h14 l14 -12 l14 12 h11 l8 8 l14 -36 l14 44 l8 -16 h17 l14 -8 l14 8 H600"/>
+    <path class="sp-draw" d="M0 60 H122 l14 -10 l14 10 h11 l8 12 l17 -50 l17 62 l11 -24 h14 l17 -14 l17 14 h14 l8 10 l20 -58 l20 70 l11 -22 h14 l14 -12 l14 12 h11 l8 8 l14 -36 l14 44 l8 -16 h17 l14 -8 l14 8 H600" pathLength="1000"/>
+    <path class="sp-blip" d="M0 60 H122 l14 -10 l14 10 h11 l8 12 l17 -50 l17 62 l11 -24 h14 l17 -14 l17 14 h14 l8 10 l20 -58 l20 70 l11 -22 h14 l14 -12 l14 12 h11 l8 8 l14 -36 l14 44 l8 -16 h17 l14 -8 l14 8 H600" pathLength="1000"/>
+  </svg>
+  <div class="sp-word" id="spw" aria-label="Bag Benders HQ trademark">Bag Benders <span>HQ</span><sup class="tm">™</sup></div>
+  <div class="sp-tag">Markets <b>·</b> News <b>·</b> Deals</div>
+  <div class="sp-bar"><i></i></div>
+</div>
+<script>
+/* rising candles behind the splash line: a seeded walk that trends up, each candle grows in a few ms after the last */
+(function () {
+  var s = document.getElementById("spc"); if (!s) return;
+  var n = 30, w = 600 / n, p = 150, seed = 7, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  var html = "";
+  for (var i = 0; i < n; i++) {
+    var o = p, c = o - (rnd() - 0.38) * 26, hi = Math.min(o, c) - rnd() * 10, lo = Math.max(o, c) + rnd() * 10, up = c <= o;
+    var col = up ? "#3ddc97" : "#ff6b6b", x = i * w + w / 2, t = Math.min(o, c), h = Math.max(3, Math.abs(c - o));
+    html += '<g style="animation-delay:' + (0.05 + i * 0.035).toFixed(3) + 's"><line x1="' + x + '" y1="' + (hi + 60) + '" x2="' + x + '" y2="' + (lo + 60) +
+      '" stroke="' + col + '" stroke-width="1.5"/><rect x="' + (x - w * 0.3) + '" y="' + (t + 60) + '" width="' + (w * 0.6) + '" height="' + h + '" rx="1.5" fill="' + col + '"/></g>';
+    p = c;
+  }
+  s.innerHTML = html;
+  // "Market Pulse" letter by letter: each letter gets its place in the wave; "Pulse" shades from cyan to violet
+  var w = document.getElementById("spw"); if (!w) return;
+  var word = "Bag Benders HQ", a = [62, 214, 242], b = [143, 123, 255], out = "", k = word.indexOf("HQ");
+  for (var j = 0; j < word.length; j++) {
+    var ch = word[j];
+    if (ch === " ") { out += '<i class="sp" style="--i:' + j + '"></i>'; continue; }
+    if (j >= k) {
+      var f = (j - k) / (word.length - 1 - k), c = a.map(function (v, m) { return Math.round(v + (b[m] - v) * f); });
+      out += '<i class="g" style="--i:' + j + ";--c:rgb(" + c.join(",") + ')">' + ch + "</i>";
+    } else out += '<i style="--i:' + j + '">' + ch + "</i>";
+  }
+  w.innerHTML = out + '<sup class="tm" style="--i:' + word.length + '">™</sup>';
+  w.className += " ready";
+  var sp = document.getElementById("splash"), go = function () { sp.classList.remove("fw"); };
+  if (document.fonts && document.fonts.load) {
+    Promise.race([document.fonts.load('700 30px "Sora"'), new Promise(function (r) { setTimeout(r, 1200); })]).then(go, go);
+  } else go();
+})();
+</script>
+<script>setTimeout(function () { var s = document.getElementById("splash"); if (s) s.className = "done"; }, 9000);</script>
+<div id="app"></div>
+<script src="app.js"></script>
+</body>
+</html>
